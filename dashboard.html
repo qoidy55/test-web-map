@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - WebGIS</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <style>
+            #map {
+                width: 100%;
+                height: 400px;
+                min-height: 300px;
+                margin-top: 16px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            }
+        </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo PT Mahitala Ingkeng Gemah">
+        </div>
+
+        <h2>WebGIS PT Mahitala Ingkeng Gemah</h2>
+        <ul>
+            <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="peta.html"><i class="fas fa-map"></i> Peta</a></li>
+            <li><a href="tabel-data.html"><i class="fas fa-database"></i> Data Tanaman</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <h1>Sistem Informasi PT Mahitala Ingkeng Gemah TbK.</h1>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> akun
+            </div>
+        </header>
+
+       <!-- Informasi Latar Belakang -->
+<section class="info-container">
+    <h2>Profil Perusahaan</h2>
+    <p>
+        PT Mahitala Ingkeng Gemah didirikan pada tahun 1993 sebagai perusahaan yang bergerak di bidang perkebunan kelapa sawit dan produk turunannya.
+        Perusahaan ini berkomitmen pada pengembangan lahan perkebunan yang berkelanjutan serta pengolahan hasil perkebunan menjadi produk-produk berkualitas tinggi.
+    </p>
+    <p>
+        Dengan menggunakan teknologi modern dan praktik pertanian yang baik, PT Mahitala Ingkeng Gemah berkomitmen untuk memproduksi minyak sawit yang berkualitas serta berkontribusi terhadap keberlanjutan lingkungan dan sosial.
+    </p>
+</section>
+
+<!-- Informasi Tentang WebGIS -->
+<section class="info-container">
+    <h2>Tentang PT Mahitala Ingkeng Gemah</h2>
+    <p>
+        PT Mahitala Ingkeng Gemah adalah perusahaan yang bergerak di bidang perkebunan kelapa sawit dan produk turunannya. 
+        Perusahaan ini fokus pada pengembangan lahan perkebunan yang berkelanjutan serta pengolahan hasil 
+        perkebunan menjadi produk-produk berkualitas tinggi.
+    </p>
+    <p>
+        Dengan menggunakan teknologi modern dan praktik pertanian yang baik, PT Mahitala Ingkeng Gemah 
+        berkomitmen untuk memproduksi minyak sawit yang berkualitas serta berkontribusi terhadap 
+        keberlanjutan lingkungan dan sosial.
+    </p>
+</section>
+
+<!-- Informasi Tentang WebGIS -->
+<section class="info-container">
+    <h2>Tentang WebGIS</h2>
+    <p>
+        WebGIS PT Mahitala Ingkeng Gemah adalah platform berbasis Geographic Information System (GIS) 
+        yang dirancang untuk memudahkan pengelolaan dan pemantauan data geografis terkait 
+        lahan perkebunan, distribusi tanaman, serta analisis spasial dalam operasional perusahaan.
+    </p>
+    <p>
+        Dengan WebGIS, pengguna dapat mengakses informasi geografis secara interaktif melalui peta 
+        digital, melakukan analisis spasial, serta mendapatkan laporan dan statistik yang 
+        mendukung pengambilan keputusan berbasis data.
+    </p>
+</section>
+
+
+       
+ <!-- Peta Interaktif -->
+        <section class="map-container">
+            <h2>Peta Interaktif</h2>
+            
+            <!-- Pilihan Basemap -->
+            <div class="map-controls">
+                <label for="basemapSelect">Pilih Jenis Peta:</label>
+                <select id="basemapSelect">
+                    <option value="osm">OpenStreetMap</option>
+                    <option value="osmHot">OpenStreetMap HOT</option>
+                    <option value="googleSatellite">Google Satelit</option>
+                    <option value="googleStreet">Google Street</option>
+                    <option value="cartoLight">Carto Light</option>
+                    <option value="cartoDark">Carto Dark</option>
+                </select>
+            </div>
+
+            <!-- Input Pencarian Lokasi -->
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Cari lokasi...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Elemen Peta -->
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <script>
+        // Inisialisasi Peta
+        var map = L.map('map').setView([-2.5489, 118.0149], 5);
+
+        // Definisikan tile layer
+        var osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var osmHot = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors, Tiles courtesy of HOT'
+        });
+
+        var googleSatellite = L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+        });
+
+        var googleStreet = L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+        });
+
+        var cartoLight = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        });
+
+        var cartoDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        });
+
+        // Kontrol layer
+        var baseMaps = {
+             "Google Satelit": googleSatellite,
+             "OpenStreetMap": osmStandard,
+            "OpenStreetMap HOT": osmHot,
+            "Google Street": googleStreet,
+            "Carto Light": cartoLight,
+            "Carto Dark": cartoDark
+        };
+        L.control.layers(baseMaps).addTo(map);
+
+        // Event untuk dropdown basemap
+        document.getElementById('basemapSelect').addEventListener('change', function (e) {
+            var selectedLayer = e.target.value;
+            
+            map.eachLayer(function(layer) {
+                map.removeLayer(layer);
+            });
+
+            if (selectedLayer === 'osm') {
+                osmStandard.addTo(map);
+            } else if (selectedLayer === 'osmHot') {
+                osmHot.addTo(map);
+            } else if (selectedLayer === 'googleSatellite') {
+                googleSatellite.addTo(map);
+            } else if (selectedLayer === 'googleStreet') {
+                googleStreet.addTo(map);
+            } else if (selectedLayer === 'cartoLight') {
+                cartoLight.addTo(map);
+            } else if (selectedLayer === 'cartoDark') {
+                cartoDark.addTo(map);
+            }
+        });
+
+        // Fungsi Pencarian Lokasi
+        document.getElementById('search-btn').addEventListener('click', function () {
+            var query = document.getElementById('search-input').value;
+            if (query) {
+                fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.length > 0) {
+                            var lat = data[0].lat;
+                            var lon = data[0].lon;
+                            map.setView([lat, lon], 15);
+                            L.marker([lat, lon]).addTo(map)
+                                .bindPopup(`Lokasi: ${query}`)
+                                .openPopup();
+                        } else {
+                            alert("Lokasi tidak ditemukan!");
+                        }
+                    })
+                    .catch(error => console.error(error));
+            }
+        });
+    </script>
+
+</body>
+</html>

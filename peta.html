@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Interaktif</title>
+    <link rel="stylesheet" href="peta.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+    <!-- Tambahkan leaflet-legend CSS -->
+    <style>
+        .legend {
+            padding: 6px 8px;
+            background: white;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            line-height: 24px;
+        }
+        .legend img {
+            vertical-align: middle;
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo PT Mahitala Ingkeng Gemah">
+    </div>
+    
+    <h2>PT Mahitala Ingkeng Gemah</h2>
+    <ul>
+        <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="peta.html" class="active"><i class="fas fa-map"></i> Peta</a></li>
+        <li><a href="form-koordinat.html"><i class="fas fa-map-marker-alt"></i> Pengaturan</a></li>
+        <li><a href="tabel-data.html"><i class="fas fa-database"></i> Data Tanaman</a></li>
+        <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+</aside>
+
+<main class="main-content">
+    <header class="dashboard-header">
+        <h1>Peta Interaktif</h1>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Cari lokasi...">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <section class="map-container">
+        <div class="map-controls">
+            <div class="control-row">
+                <div class="control-item">
+                    <label for="basemapSelect">Pilih Jenis Peta:</label>
+                    <select id="basemapSelect">
+                        <option value="OpenStreetMap">OpenStreetMap</option>
+                        <option value="Google Satelit">Google Satelit</option>
+                        <option value="Google Street">Google Street</option>
+                    </select>
+                </div>
+                
+                <div class="control-item opacity-control">
+                    <label for="layerSelect">Atur Transparansi Layer:</label>
+                    <select id="layerSelect">
+                        <option value="">Pilih Layer</option>
+                        <!-- Options will be populated via JavaScript -->
+                    </select>
+                    
+                    <div class="slider-container">
+                        <input type="range" id="opacitySlider" min="0" max="100" value="100" disabled>
+                        <span id="opacityValue">100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </section>
+
+    <!-- New Statistics Section -->
+    <section class="statistik">
+        <div class="statistik-header">
+            <h2>Statistik Layer</h2>
+            <button class="statistik-toggle" title="Buka/tutup panel statistik">
+                <span class="toggle-text">Perluas</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="statistik-controls">
+            <div class="control-item">
+                <label for="statistikLayerSelect">Pilih Layer untuk Statistik:</label>
+                <select id="statistikLayerSelect">
+                    <option value="">Pilih Layer</option>
+                    <!-- Options will be populated via JavaScript, with "Lokasi Pabrik" set as default -->
+                </select>
+            </div>
+        </div>
+        <div class="statistik-content">
+            <div id="statistik-info" class="statistik-info">
+                <p class="no-data-message">Silakan pilih layer untuk melihat statistik</p>
+            </div>
+            <div id="statistik-chart" class="statistik-chart"></div>
+        </div>
+    </section>
+</main>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<!-- Chart.js for statistics visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Load data GeoJSON -->
+<!-- Data ditemukan di folder data akan dimuat secara dinamis melalui peta.js -->
+
+<!-- Load custom scripts -->
+<script src="js/leaflet-legend.js"></script>
+<script src="peta.js"></script>
+
+</body>
+</html>
